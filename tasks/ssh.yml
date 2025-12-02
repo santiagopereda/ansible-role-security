@@ -1,0 +1,32 @@
+---
+# SSH security configuration tasks
+# Tags: ssh, ssh-keys, security
+
+- name: Set up SSH key for new user
+  authorized_key:
+    user: "{{ new_user.name }}"
+    key: "{{ new_user.ssh_key }}"
+    state: present
+  tags:
+    - ssh
+    - ssh-keys
+    - security
+  when: 
+    - new_user.name is defined
+    - new_user.ssh_key is defined
+  notify: restart ssh service
+
+- name: Create .ssh directory for user
+  file:
+    path: "/home/{{ new_user.name }}/.ssh"
+    state: directory
+    owner: "{{ new_user.name }}"
+    group: "{{ new_user.name }}"
+    mode: '0700'
+  tags:
+    - ssh
+    - ssh-keys
+    - security
+  when: 
+    - new_user.name is defined
+    - new_user.ssh_key is defined

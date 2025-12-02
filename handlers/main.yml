@@ -1,0 +1,31 @@
+---
+# Security role handlers
+
+- name: restart ssh service
+  systemd:
+    name: ssh
+    state: restarted
+    enabled: yes
+  tags:
+    - ssh
+    - services
+    - security
+
+- name: reload ssh service
+  systemd:
+    name: ssh
+    state: reloaded
+  tags:
+    - ssh
+    - services
+    - security
+
+- name: restart fail2ban
+  systemd:
+    name: fail2ban
+    state: restarted
+    enabled: yes
+  tags:
+    - security
+    - services
+    - fail2ban

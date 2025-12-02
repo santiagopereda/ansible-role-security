@@ -1,0 +1,13 @@
+---
+# Security role variables
+
+# SSH configuration
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "yes"  # Keep enabled for Vagrant compatibility
+
+# Security packages (already handled in common role)
+# These are here for reference and future security enhancements
+security_packages:
+  - openssh-server
+  - fail2ban

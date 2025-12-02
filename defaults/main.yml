@@ -1,0 +1,14 @@
+---
+# Security role default variables
+# These can be overridden in group_vars, host_vars, or playbook vars
+
+# SSH security defaults
+configure_ssh_keys: true
+
+# Security service defaults
+enable_ssh_service: true
+
+# Future security configuration defaults
+configure_firewall: false  # Disabled by default for testing
+install_fail2ban: false    # Disabled by default for testing
+

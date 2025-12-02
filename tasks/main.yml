@@ -1,0 +1,10 @@
+---
+# Security role main tasks - imports security-related subtasks
+# Tags: security, ssh
+
+# Import SSH configuration tasks
+- name: Import SSH configuration tasks
+  import_tasks: ssh.yml
+  tags:
+    - ssh
+    - security

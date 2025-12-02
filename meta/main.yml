@@ -1,0 +1,24 @@
+---
+galaxy_info:
+  author: askeox
+  description: SSH security configuration and hardening for Raspberry Pi and Ubuntu systems
+  license: MIT
+  min_ansible_version: "2.9"
+
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+
+  galaxy_tags:
+    - security
+    - ssh
+    - raspberry-pi
+    - hardening
+
+dependencies: []
